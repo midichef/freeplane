@@ -211,7 +211,13 @@ public class FreeplaneGUIStarter implements FreeplaneStarter {
 
 					});
 					frame.setName(UITools.MAIN_FREEPLANE_FRAME);
-					final MMapViewController mapViewController = new MMapViewController(controller);
+					final MMapViewController mapViewController = new MMapViewController(controller) {
+						@Override
+						public void obtainFocusForSelected() {
+							if (startupFinished)
+								super.obtainFocusForSelected();
+						}
+					};
 					controller.addAction(new CloseAllMapsAction(mapViewController));
 					controller.addAction(new CloseAllOtherMapsAction(mapViewController));
 
